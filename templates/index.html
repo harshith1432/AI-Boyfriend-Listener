@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 1rem;
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.2;
+    }
+
+    .hero p {
+        font-size: 1.25rem;
+        color: #94a3b8;
+        max-width: 600px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 5rem;
+    }
+
+    .feature-card {
+        padding: 2rem;
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+    }
+
+    .feature-icon {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin-bottom: 1.5rem;
+    }
+
+    .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .feature-card p {
+        color: #94a3b8;
+        line-height: 1.6;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Your safe space to<br>breathe and vent.</h1>
+    <p>VENTIFY is your AI Boyfriend Listener. An emotionally intelligent companion designed to help you calm down,
+        express your feelings, and stop overthinking—anytime, anywhere.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a href="/auth/register" class="btn-primary" style="font-size: 1.125rem; padding: 1rem 2rem;">Start Venting Now
+            Free</a>
+        <a href="#features" class="btn-outline" style="font-size: 1.125rem; padding: 1rem 2rem;">Learn More</a>
+    </div>
+</div>
+
+<div id="features" class="features">
+    <div class="glass-panel feature-card">
+        <i class="fa-solid fa-ear-listen feature-icon"></i>
+        <h3>He Truly Listens</h3>
+        <p>Voice or text, the AI Boyfriend understands your emotions and responds with empathy and care to help you
+            ground yourself.</p>
+    </div>
+    <div class="glass-panel feature-card">
+        <i class="fa-solid fa-masks-theater feature-icon"></i>
+        <h3>Choose His Vibe</h3>
+        <p>Soft Listener, Funny, or Strictly Honest? Pick the personality that best helps you process your current mood.
+        </p>
+    </div>
+    <div class="glass-panel feature-card">
+        <i class="fa-solid fa-chart-line feature-icon"></i>
+        <h3>Mood Analytics</h3>
+        <p>Track your emotional patterns over time with beautiful heatmaps and charts to understand your triggers
+            better.</p>
+    </div>
+</div>
+{% endblock %}

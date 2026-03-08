@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="glass-panel" style="max-width: 600px; margin: 2rem auto; padding: 2rem;">
+    <h2>Settings</h2>
+
+    <div style="margin-top: 2rem;">
+        <div class="input-group">
+            <label for="personality">AI Boyfriend Personality</label>
+            <select id="personality">
+                <option value="Soft Listener">Soft Listener (Gentle & empathetic)</option>
+                <option value="Funny Boyfriend">Funny Boyfriend (Lighthearted & teasing)</option>
+                <option value="Strict Honest Partner">Strict Honest Partner (Direct & logical)</option>
+                <option value="Motivational Partner">Motivational Partner (Hypes you up)</option>
+            </select>
+            <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 0.5rem;">Changes how the AI responds to you.</p>
+        </div>
+
+        <div class="input-group" style="display:flex; align-items:center; gap: 1rem;">
+            <input type="checkbox" id="voiceToggle" style="width: 20px; height: 20px; margin:0; padding:0;">
+            <label for="voiceToggle" style="margin:0; font-size: 1rem; color:#fff;">Enable Text-to-Speech Voice
+                Responses</label>
+        </div>
+
+        <button id="saveBtn" class="btn-primary" style="margin-top: 1rem;">Save Settings</button>
+        <span id="saveStatus" style="color: var(--success); margin-left: 1rem; display:none;">Saved!</span>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const personalitySelect = document.getElementById('personality');
+    const voiceToggle = document.getElementById('voiceToggle');
+    const saveBtn = document.getElementById('saveBtn');
+    const saveStatus = document.getElementById('saveStatus');
+
+    // Load
+    personalitySelect.value = localStorage.getItem('ventify_personality') || 'Soft Listener';
+    voiceToggle.checked = localStorage.getItem('ventify_voice') === 'true';
+
+    saveBtn.addEventListener('click', () => {
+        localStorage.setItem('ventify_personality', personalitySelect.value);
+        localStorage.setItem('ventify_voice', voiceToggle.checked);
+
+        saveStatus.style.display = 'inline-block';
+        setTimeout(() => saveStatus.style.display = 'none', 2000);
+    });
+</script>
+{% endblock %}

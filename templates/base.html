@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VENTIFY - AI Boyfriend Listener</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="theme-midnight">
+    <div class="blob-bg blob-1"></div>
+    <div class="blob-bg blob-2"></div>
+    <div class="blob-bg blob-3"></div>
+
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> VENTIFY
+            </a>
+            <div class="nav-links">
+                {% if session.get('user_id') %}
+                <a href="/"><i class="fa-solid fa-comment-dots"></i> Chat</a>
+                <a href="/dashboard"><i class="fa-solid fa-chart-pie"></i> Moods</a>
+                <a href="/settings"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="/auth/logout" class="btn-outline">Logout</a>
+                {% else %}
+                <a href="/auth/login" class="btn-ghost">Login</a>
+                <a href="/auth/register" class="btn-primary">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

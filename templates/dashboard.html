@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+    }
+
+    .chart-panel {
+        padding: 2rem;
+    }
+
+    .recent-moods {
+        grid-column: 1 / -1;
+    }
+
+    .mood-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .mood-list li {
+        padding: 1rem;
+        border-bottom: 1px solid var(--glass-border);
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .mood-list li:last-child {
+        border-bottom: none;
+    }
+
+    .emotion-Angry {
+        color: #ef4444;
+    }
+
+    .emotion-Sadness {
+        color: #3b82f6;
+    }
+
+    .emotion-Overthinking {
+        color: #a855f7;
+    }
+
+    .emotion-Loneliness {
+        color: #64748b;
+    }
+
+    .emotion-Joy {
+        color: #f59e0b;
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h2>Your Mood Analytics</h2>
+    <p style="color: #94a3b8;">Understand your emotional patterns.</p>
+</div>
+
+<div class="dashboard-grid">
+    <div class="glass-panel chart-panel">
+        <h3>Emotion Distribution</h3>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="glass-panel chart-panel">
+        <h3>Emotional Intensity Trend (Last 10)</h3>
+        <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="glass-panel chart-panel recent-moods">
+        <h3>Recent Venting Sessions</h3>
+        <ul class="mood-list" id="moodList">
+            <!-- Populated via JS -->
+            <li>Loading...</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    async function fetchStats() {
+        try {
+            const res = await fetch('/dashboard/stats');
+            const data = await res.json();
+
+            if (data.error) {
+                console.error(data.error);
+                return;
+            }
+
+            renderCharts(data);
+            renderList(data.recent);
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function renderCharts(data) {
+        const emotions = data.emotions.map(e => e.emotion);
+        const counts = data.emotions.map(e => e.count);
+
+        // Colors mapping
+        const colorMap = {
+            'Anger': '#ef4444',
+            'Sadness': '#3b82f6',
+            'Overthinking': '#a855f7',
+            'Loneliness': '#64748b',
+            'Frustration': '#f97316',
+            'Joy': '#f59e0b',
+            'Neutral': '#94a3b8'
+        };
+        const bgColors = emotions.map(e => colorMap[e] || '#cbd5e1');
+
+        new Chart(document.getElementById('pieChart'), {
+            type: 'doughnut',
+            data: {
+                labels: emotions,
+                datasets: [{
+                    data: counts,
+                    backgroundColor: bgColors,
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                plugins: {
+                    legend: { labels: { color: '#e2e8f0' } }
+                }
+            }
+        });
+
+        // Line Chart for intensity
+        const recentReversed = [...data.recent].reverse();
+        const labels = recentReversed.map(r => new Date(r.timestamp).toLocaleDateString());
+        const intensities = recentReversed.map(r => r.intensity);
+
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Intensity',
+                    data: intensities,
+                    borderColor: '#f472b6',
+                    tension: 0.4,
+                    fill: true,
+                    backgroundColor: 'rgba(244, 114, 182, 0.2)'
+                }]
+            },
+            options: {
+                scales: {
+                    y: { min: 0, max: 10, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.1)' } },
+                    x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+
+    function renderList(recent) {
+        const list = document.getElementById('moodList');
+        list.innerHTML = '';
+
+        if (recent.length === 0) {
+            list.innerHTML = '<li>No recent moods captured. Start venting!</li>';
+            return;
+        }
+
+        recent.forEach(r => {
+            const li = document.createElement('li');
+            const d = new Date(r.timestamp).toLocaleString();
+            li.innerHTML = `
+                <span>
+                    <strong class="emotion-${r.emotion}">${r.emotion}</strong> 
+                    <span style="color:#94a3b8; font-size:0.8rem; margin-left:10px;">Intensity: ${r.intensity}/10</span>
+                </span>
+                <span style="color:#94a3b8; font-size:0.8rem;">${d}</span>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    fetchStats();
+</script>
+{% endblock %}
