@@ -1,5 +1,7 @@
 # VENTIFY - AI Boyfriend Listener 💖
 
+[![CI](https://github.com/harshith1432/AI-Boyfriend-Listener/actions/workflows/ci.yml/badge.svg)](https://github.com/harshith1432/AI-Boyfriend-Listener/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
+
 **VENTIFY** is a compassionate, emotional venting platform designed for relationship stress, overthinking, and anxiety. It acts as a calm emotional companion (an AI Boyfriend) that listens via text or voice, understands your emotions, and responds with deep empathy to help you calm down.
 
 ![VENTIFY Banner](https://via.placeholder.com/800x300.png?text=VENTIFY+-+AI+Boyfriend+Listener) *(add real screenshot later)*
